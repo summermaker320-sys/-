@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDE8F2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>สามเรื่องดีวันนี้</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500&family=Mali:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDE8F2;--card:#F8F5FB;--ink:#2A2438;--muted:#6D6580;--line:#D2CADF;--accent:#A85A0B;--accent-ink:#FFFFFF;--soft:#E3DBEC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D1A2B;--card:#27233A;--ink:#EEE9F6;--muted:#A59DB8;--line:#3C3653;--accent:#F0B25A;--accent-ink:#2A1A05;--soft:#2F2A45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1D1A2B;--card:#27233A;--ink:#EEE9F6;--muted:#A59DB8;--line:#3C3653;--accent:#F0B25A;--accent-ink:#2A1A05;--soft:#2F2A45;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.6}
+main{max-width:460px;margin:0 auto;padding:24px 20px 40px}
+h1{font-family:'Mali','IBM Plex Sans Thai',system-ui,sans-serif;font-weight:600;font-size:30px;line-height:1.3;margin:0 0 2px}
+.date{color:var(--muted);margin:0 0 18px;font-size:16px}
+.days{display:flex;gap:8px;margin-bottom:20px}
+.days button{flex:1;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;font:inherit;font-size:16px;cursor:pointer}
+.days button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:500}
+.old{background:var(--card);border-left:4px solid var(--accent);border-radius:4px 14px 14px 4px;padding:14px 16px;margin-bottom:26px}
+.old .when{margin:0;color:var(--muted);font-size:15px}
+.old .what{margin:4px 0 0;font-family:'Mali','IBM Plex Sans Thai',system-ui,sans-serif;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
+.old .again{margin-top:8px;background:none;border:0;padding:8px 0;color:var(--accent);font:inherit;font-size:15px;cursor:pointer;text-decoration:underline}
+.old.empty .what{font-family:inherit;font-size:16px;color:var(--muted)}
+.field{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:20px}
+textarea{flex:1;width:100%;min-height:52px;resize:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;line-height:1.5}
+textarea::placeholder{color:var(--muted);opacity:.8}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{color:var(--muted);font-size:15px;margin:4px 0 18px 22px}
+.save{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--accent);color:var(--accent-ink);font:inherit;font-size:18px;font-weight:500;cursor:pointer}
+.status{min-height:28px;margin:12px 0 0;text-align:center;color:var(--muted);font-size:16px}
+[hidden]{display:none !important}
+.sub{font-family:'Mali','IBM Plex Sans Thai',system-ui,sans-serif;font-weight:600;font-size:20px;line-height:1.4;margin:8px 0 12px}
+.dot.alt{background:transparent;border:2px solid var(--accent)}
+.backup{background:var(--card);border-radius:14px;padding:4px 16px;margin-bottom:16px}
+.backup summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
+.backup textarea{min-height:110px;resize:vertical;margin:4px 0 10px;font-size:14px}
+.backup .row{display:flex;gap:8px;margin-bottom:8px}
+.backup .row button{flex:1;min-height:44px;border:1px solid var(--accent);background:transparent;color:var(--ink);border-radius:12px;font:inherit;font-size:15px;cursor:pointer}
+.backup .note{color:var(--muted);font-size:14px;margin:0 0 6px}
+.backup .bkstatus{min-height:24px;margin:0 0 10px;color:var(--muted);font-size:15px}
+.linkbtn{display:block;margin:8px auto 0;min-height:44px;background:none;border:0;color:var(--accent);font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
+.histhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.histhead h1{margin:0}
+.histhead .linkbtn{margin:0}
+#histList{list-style:none;margin:0;padding:0}
+#histList li{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+#histList .hd{margin:0 0 6px;color:var(--muted);font-size:15px}
+#histList .it{margin:0 0 4px;overflow-wrap:anywhere}
+#histList .edit{margin-top:6px;min-height:44px;padding:0;background:none;border:0;color:var(--accent);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <div id="today">
+  <h1>สามเรื่องดีวันนี้</h1>
+  <p class="date" id="date"></p>
+
+  <div class="days" role="group" aria-label="เลือกวัน">
+    <button type="button" id="d0" aria-pressed="true">วันนี้</button>
+    <button type="button" id="d1" aria-pressed="false">เมื่อวาน</button>
+  </div>
+
+  <section class="old" id="old" aria-live="polite">
+    <p class="when" id="oldWhen"></p>
+    <p class="what" id="oldWhat"></p>
+    <button type="button" class="again" id="again">ดูอันอื่น</button>
+  </section>
+
+  <div class="field"><span class="dot"></span><textarea id="f0" rows="1" placeholder="เช่น ได้กินของโปรด"></textarea></div>
+  <div class="field"><span class="dot"></span><textarea id="f1" rows="1" placeholder="เช่น นั่งสมาธิได้ครบ"></textarea></div>
+  <div class="field"><span class="dot"></span><textarea id="f2" rows="1" placeholder="เรื่องเล็กแค่ไหนก็นับ"></textarea></div>
+  <p class="hint">ใส่รายละเอียดสักหน่อย จะจำง่ายกว่า</p>
+
+  <h2 class="sub">เรื่องงาน (ไม่เขียนก็ได้)</h2>
+  <div class="field"><span class="dot alt"></span><textarea id="f3" rows="1" placeholder="วันนี้เจอปัญหาอะไร แก้ยังไง"></textarea></div>
+  <div class="field"><span class="dot alt"></span><textarea id="f4" rows="1" placeholder="วันนี้ทำอะไรได้ดีกว่าครั้งก่อน"></textarea></div>
+  <div style="height:8px"></div>
+
+  <button type="button" class="save" id="save">บันทึก</button>
+  <p class="status" id="status" role="status"></p>
+  <button type="button" class="linkbtn" id="openHist">ดูย้อนหลังทั้งหมด</button>
+  </div>
+
+  <section id="history" hidden>
+    <div class="histhead">
+      <h1>ย้อนดู</h1>
+      <button type="button" class="linkbtn" id="closeHist">กลับ</button>
+    </div>
+    <details class="backup">
+      <summary>สำรอง / นำเข้าข้อมูล</summary>
+      <p class="note">กด "คัดลอกข้อมูลสำรอง" แล้วเก็บข้อความไว้ที่ไหนก็ได้ ตอนย้ายเครื่องหรือรีเซ็ต ให้วางข้อความกลับในช่องนี้แล้วกด "นำเข้า"</p>
+      <textarea id="bkText" rows="4" placeholder="วางข้อมูลสำรองที่นี่เพื่อนำเข้า"></textarea>
+      <div class="row">
+        <button type="button" id="bkCopy">คัดลอกข้อมูลสำรอง</button>
+        <button type="button" id="bkImport">นำเข้า</button>
+      </div>
+      <p class="bkstatus" id="bkStatus" role="status"></p>
+    </details>
+    <p class="date" id="histEmpty" hidden>ยังไม่มีอะไรที่จดไว้</p>
+    <ul id="histList"></ul>
+  </section>
+</main>
+
+<script>
+(function(){
+  var KEY='dailywins.v1';
+  var data={};
+  try{ data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ data={}; }
+  function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(data)); return true; }catch(e){ return false; } }
+
+  var months=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var days=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function dateFor(o){ var d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-o); return d; }
+
+  var offset=0;
+  var fields=[0,1,2,3,4].map(function(i){ return document.getElementById('f'+i); });
+  var statusEl=document.getElementById('status');
+
+  function grow(el){ el.style.height='auto'; el.style.height=Math.max(52,el.scrollHeight)+'px'; }
+
+  function renderDay(){
+    var d=dateFor(offset);
+    document.getElementById('date').textContent='วัน'+days[d.getDay()]+'ที่ '+d.getDate()+' '+months[d.getMonth()];
+    document.getElementById('d0').setAttribute('aria-pressed',offset===0);
+    document.getElementById('d1').setAttribute('aria-pressed',offset===1);
+    var saved=data[iso(d)]||[];
+    fields.forEach(function(f,i){ f.value=saved[i]||''; grow(f); });
+    statusEl.textContent='';
+    showOld();
+  }
+
+  function showOld(){
+    var current=iso(dateFor(offset));
+    var keys=Object.keys(data).filter(function(k){
+      return k!==current && (data[k]||[]).slice(0,3).some(function(s){ return s&&s.trim(); });
+    });
+    var box=document.getElementById('old');
+    var when=document.getElementById('oldWhen');
+    var what=document.getElementById('oldWhat');
+    if(!keys.length){
+      box.classList.add('empty');
+      when.textContent='';
+      what.textContent='ยังไม่มีของเก่า จดไปสักพัก แล้วเรื่องที่เคยจดจะโผล่มาให้ตรงนี้';
+      document.getElementById('again').hidden=true;
+      return;
+    }
+    box.classList.remove('empty');
+    document.getElementById('again').hidden=keys.length<2 && (data[keys[0]]||[]).slice(0,3).filter(function(s){return s&&s.trim();}).length<2;
+    var k=keys[Math.floor(Math.random()*keys.length)];
+    var items=data[k].slice(0,3).filter(function(s){ return s&&s.trim(); });
+    var text=items[Math.floor(Math.random()*items.length)];
+    var past=new Date(k+'T12:00:00');
+    var n=Math.round((dateFor(0)-past)/86400000);
+    var label;
+    if(n<=1) label='เมื่อวาน';
+    else if(n<30) label='เมื่อ '+n+' วันก่อน';
+    else label='เมื่อประมาณ '+Math.round(n/30)+' เดือนก่อน';
+    when.textContent=label+' คุณจดไว้ว่า';
+    what.textContent=text;
+  }
+
+  fields.forEach(function(f,i){
+    f.addEventListener('input',function(){ grow(f); statusEl.textContent=''; });
+    f.addEventListener('keydown',function(e){
+      if(e.key==='Enter' && !e.shiftKey && !e.isComposing){
+        e.preventDefault();
+        if(i<4) fields[i+1].focus(); else save();
+      }
+    });
+  });
+
+  function save(){
+    var vals=fields.map(function(f){ return f.value.trim(); });
+    var key=iso(dateFor(offset));
+    if(!vals.some(Boolean)){
+      statusEl.textContent='ยังไม่ได้เขียนอะไร เขียนแค่เรื่องเดียวก็พอ';
+      return;
+    }
+    data[key]=vals;
+    statusEl.textContent=persist()?'บันทึกแล้ว':'บันทึกไม่สำเร็จ เบราว์เซอร์ไม่ให้เก็บข้อมูลในเครื่อง';
+  }
+
+  document.getElementById('save').addEventListener('click',save);
+  document.getElementById('again').addEventListener('click',showOld);
+  document.getElementById('d0').addEventListener('click',function(){ offset=0; renderDay(); });
+  document.getElementById('d1').addEventListener('click',function(){ offset=1; renderDay(); });
+
+  function thaiDate(k){ var d=new Date(k+'T12:00:00'); return d.getDate()+' '+months[d.getMonth()]+' '+(d.getFullYear()+543); }
+  function hideHistory(){ document.getElementById('history').hidden=true; document.getElementById('today').hidden=false; }
+  function showHistory(){
+    var list=document.getElementById('histList');
+    list.textContent='';
+    var keys=Object.keys(data).filter(function(k){
+      return (data[k]||[]).some(function(s){ return s&&s.trim(); });
+    }).sort().reverse();
+    document.getElementById('histEmpty').hidden=keys.length>0;
+    keys.forEach(function(k){
+      var li=document.createElement('li');
+      var hd=document.createElement('p');
+      hd.className='hd';
+      hd.textContent='วัน'+days[new Date(k+'T12:00:00').getDay()]+'ที่ '+thaiDate(k);
+      li.appendChild(hd);
+      (data[k]||[]).forEach(function(s,i){
+        if(!s||!s.trim()) return;
+        var p=document.createElement('p');
+        p.className='it';
+        p.textContent=(i===3?'ปัญหา/ทางแก้: ':i===4?'ดีกว่าเดิม: ':'')+s;
+        li.appendChild(p);
+      });
+      var b=document.createElement('button');
+      b.type='button';
+      b.className='edit';
+      b.textContent='แก้ไข';
+      b.addEventListener('click',function(){
+        offset=Math.round((dateFor(0)-new Date(k+'T12:00:00'))/86400000);
+        hideHistory();
+        renderDay();
+        window.scrollTo(0,0);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    document.getElementById('today').hidden=true;
+    document.getElementById('history').hidden=false;
+    window.scrollTo(0,0);
+  }
+  var bk=document.getElementById('bkText'), bkStatus=document.getElementById('bkStatus');
+  document.getElementById('bkCopy').addEventListener('click',function(){
+    var json=JSON.stringify({app:'daily-wins',version:1,entries:data});
+    bk.value=json; bk.focus(); bk.select();
+    function done(ok){ bkStatus.textContent=ok?'คัดลอกแล้ว เอาไปวางเก็บไว้ที่ไหนก็ได้':'กดค้างที่ข้อความด้านบนแล้วเลือกคัดลอกเอง'; }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(json).then(function(){ done(true); },function(){ done(false); }); }
+      else{ done(!!(document.execCommand&&document.execCommand('copy'))); }
+    }catch(e){ done(false); }
+  });
+  document.getElementById('bkImport').addEventListener('click',function(){
+    var obj;
+    try{ obj=JSON.parse(bk.value); }catch(e){ bkStatus.textContent='อ่านข้อมูลไม่ได้ ตรวจดูว่าวางครบทั้งก้อน'; return; }
+    var src=(obj&&obj.entries)||obj;
+    if(!src||typeof src!=='object'||Array.isArray(src)){ bkStatus.textContent='รูปแบบข้อมูลไม่ถูกต้อง'; return; }
+    var added=0, skipped=0;
+    Object.keys(src).forEach(function(k){
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!Array.isArray(src[k])) return;
+      var vals=src[k].slice(0,5).map(function(s){ return typeof s==='string'?s.trim():''; });
+      if(!vals.some(Boolean)) return;
+      var have=(data[k]||[]).some(function(s){ return s&&s.trim(); });
+      if(have){ skipped++; return; }
+      data[k]=vals; added++;
+    });
+    var ok=persist();
+    showHistory();
+    bk.value='';
+    bkStatus.textContent='นำเข้าแล้ว '+added+' วัน'+(skipped?' (ข้าม '+skipped+' วันที่มีอยู่แล้ว)':'')+(ok?'':' แต่เก็บลงเครื่องไม่สำเร็จ');
+  });
+  document.getElementById('openHist').addEventListener('click',showHistory);
+  document.getElementById('closeHist').addEventListener('click',hideHistory);
+
+  renderDay();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
